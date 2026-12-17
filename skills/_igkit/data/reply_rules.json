@@ -1,0 +1,118 @@
+{
+  "note": "Rules behind `ig replies triage` and `ig replies lint`. Patterns are case-insensitive Python regexes. Buckets are checked in `order`; the first bucket whose rule fires wins, except KEYWORD, which is checked first whenever --keyword is given. Edit freely: copy this file to <workspace>/overrides/reply_rules.json and change it there.",
+  "order": ["SPAM", "HOSTILE", "LEAD", "QUESTION", "PUSHBACK", "ADDS_VALUE", "TAG_A_FRIEND", "PRAISE", "OTHER"],
+  "buckets": {
+    "KEYWORD": {
+      "priority": 1,
+      "action": "Deliver what the post promised, by DM, then a short public reply so the thread shows it works.",
+      "reply_words": [3, 10]
+    },
+    "LEAD": {
+      "priority": 2,
+      "action": "Answer the real problem in public first. End with one soft door. Do not pitch.",
+      "reply_words": [20, 60]
+    },
+    "QUESTION": {
+      "priority": 3,
+      "action": "Answer it in the reply. If many people ask it, answer it with a video reply too.",
+      "reply_words": [12, 45]
+    },
+    "PUSHBACK": {
+      "priority": 4,
+      "action": "Concede the true part in their words, then hold your position once. One reply, then leave it.",
+      "reply_words": [15, 50]
+    },
+    "ADDS_VALUE": {
+      "priority": 5,
+      "action": "Build on what they added. These are the replies that make the thread worth reading.",
+      "reply_words": [10, 40]
+    },
+    "TAG_A_FRIEND": {
+      "priority": 6,
+      "action": "Like it. A reply is optional and should speak to the person who was tagged.",
+      "reply_words": [0, 10]
+    },
+    "PRAISE": {
+      "priority": 7,
+      "action": "Like it. If you reply, use a few specific words. Avoid a copy-paste thank you.",
+      "reply_words": [0, 10]
+    },
+    "OTHER": {
+      "priority": 8,
+      "action": "Read it yourself. The rules could not place it.",
+      "reply_words": [5, 25]
+    },
+    "HOSTILE": {
+      "priority": 9,
+      "action": "Do not reply. Hide, restrict or delete it if it is abusive. A reply gives it reach.",
+      "reply_words": [0, 0]
+    },
+    "SPAM": {
+      "priority": 10,
+      "action": "Delete or hide. Never reply.",
+      "reply_words": [0, 0]
+    }
+  },
+  "rules": {
+    "SPAM": [
+      "\\b(?:promote it on|send (?:it )?to @|dm @\\w+ to|collab\\?? dm|check (?:out )?my (?:page|bio|profile)|link in (?:my|our) bio)\\b",
+      "\\b(?:crypto|forex|bitcoin|investment) (?:mentor|expert|signals?|manager)\\b",
+      "\\b(?:earn|made) \\$?\\d[\\d,]* (?:a|per) (?:day|week)\\b",
+      "\\b(?:free followers|buy followers|grow your (?:page|account) fast|nice feed,? dm)\\b",
+      "(?:https?://|www\\.)"
+    ],
+    "HOSTILE": [
+      "\\b(?:idiot|stupid|moron|clown|loser|pathetic|trash|garbage|scam(?:mer)?|fraud|grifter|shut up|kill yourself|kys)\\b",
+      "\\b(?:nobody asked|cringe|unfollow(?:ed|ing)?|ratio)\\b"
+    ],
+    "LEAD": [
+      "\\b(?:how much|what(?:'s| is) (?:the )?(?:price|cost)|pricing|rates?\\b|do you (?:offer|do|work with|take|have (?:a|an) (?:course|program|service|spot))|are you (?:taking|accepting|available)|can you help|could you help|need help with|need (?:someone|this)|looking for (?:someone|help|a)|where (?:can|do) i (?:buy|get|sign up|join)|how (?:do|can) i (?:work with you|hire|book|join)|sign me up|i'?m interested|interested in (?:working|your)|dm me|send me (?:the )?(?:info|details|link)|book(?:ing)? a call)\\b",
+      "\\b(?:this is (?:exactly )?(?:me|my problem|what i need)|i (?:have|had) (?:this|the same) (?:exact )?problem|struggling with)\\b"
+    ],
+    "QUESTION": [
+      "\\?\\s*$",
+      "\\?",
+      "^(?:how|what|why|when|where|which|who|can|could|should|would|is|are|does|do|did|will)\\b"
+    ],
+    "PUSHBACK": [
+      "\\b(?:disagree|not true|that'?s not|this is wrong|you'?re wrong|doesn'?t work|didn'?t work|bad advice|terrible advice|overrated|myth|misleading|not always|depends|except when|hard disagree|respectfully|counterpoint|i'?d push back|actually,)\\b"
+    ],
+    "ADDS_VALUE": [
+      "\\b(?:in my experience|we (?:did|tried|found|saw)|i (?:tried|did|found|use|switched)|what worked for (?:me|us)|another (?:tip|thing|way)|also|plus|to add|adding to this|one thing i'?d add|same (?:for|with) (?:me|us))\\b"
+    ],
+    "TAG_A_FRIEND": [
+      "^(?:@[\\w.]+[\\s,]*)+$",
+      "@[\\w.]+.{0,25}$"
+    ],
+    "PRAISE": [
+      "\\b(?:love (?:this|it|that)|great (?:post|video|tip|advice|content)|so (?:true|good|helpful|useful)|needed (?:this|to hear this)|thank(?:s| you)|amazing|awesome|fire|facts|this is (?:gold|it|everything)|well said|so real|obsessed|saving this|saved)\\b"
+    ]
+  },
+  "noise_lines": [
+    "^reply$",
+    "^see translation$",
+    "^hide replies$",
+    "^view (?:all )?\\d* ?(?:more )?repl(?:y|ies).*$",
+    "^\u2014+ ?view.*$",
+    "^-+ ?view.*$",
+    "^\\d+\\s*(?:s|m|h|d|w|y)$",
+    "^\\d+\\s*(?:likes?|replies)$",
+    "^liked by (?:the )?(?:author|creator)$",
+    "^edited$",
+    "^verified$",
+    "^author$",
+    "^pinned$",
+    "^\\d+[smhdw] ?(?:\\d+ likes?)? ?(?:reply)?$"
+  ],
+  "lint": {
+    "pitch": "\\b(?:my (?:course|program|coaching|offer|service|product|template pack)|link in (?:my )?bio|use (?:my )?code|discount|sign up|enroll|book (?:a|your) (?:call|session)|limited spots|% off|buy now|check out my)\\b",
+    "dm_push": "\\b(?:dm me|check (?:your|the) dms?|sent you a dm|slide into|message me|inbox me|let'?s chat in dms?|i'?ll dm you)\\b",
+    "defensive": "(?:^|[\\s,])(?:actually,|with all due respect|you clearly|you obviously|did you even (?:watch|read)|if you watched|read (?:it|the caption) again|not sure what you'?re on about|that'?s not what i said|you missed the point|educate yourself|do your research)",
+    "generic_thanks": "^\\s*(?:thanks?(?: so much| you(?: so much)?)?|thank u|appreciate (?:it|you)|glad you liked it|so glad this helped|you'?re welcome|ty|tysm)[\\s!.\\u2764\\ufe0f\\U0001F64F\\U0001F60A\\U0001F525]*$"
+  },
+  "video_reply": {
+    "min_likes": 10,
+    "min_cluster": 2,
+    "overlap": 0.5
+  }
+}
