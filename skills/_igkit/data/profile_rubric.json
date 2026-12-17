@@ -1,0 +1,115 @@
+{
+  "version": "1.0",
+  "total": 100,
+  "note": "A profile is visited for about three seconds, usually from one reel, by someone deciding whether to follow. The weights follow what that visitor reads, in the order they read it: the name line, the first line of bio, the top row of the grid. 'auto' items are scored by `ig profile score`; the rest are judgement calls Claude scores and passes back with --review.",
+  "items": [
+    {
+      "id": "name_field",
+      "label": "Name field",
+      "points": 14,
+      "auto": true,
+      "full_marks": "Your name plus the phrase you want to be found for, the way someone would type it into search: 'Maya Chen | Bookkeeping for cafes'. The name field is matched by Instagram search; the bio mostly is not.",
+      "common_fail": "A name alone, a brand name alone, or decoration (emoji, symbols) using up the 30 characters.",
+      "fix": "Write three versions of 'Name | searched phrase' under the character limit and pick the one with the words your buyer types."
+    },
+    {
+      "id": "handle",
+      "label": "Handle",
+      "points": 4,
+      "auto": true,
+      "full_marks": "Short enough to say out loud on a podcast and spell correctly first time. No stacked underscores, no trailing digits.",
+      "common_fail": "the_real.maya__official22",
+      "fix": "Only change it if it is genuinely hard to say. Old links and tags break when you rename."
+    },
+    {
+      "id": "bio_promise",
+      "label": "Bio line one",
+      "points": 14,
+      "auto": true,
+      "full_marks": "Who you help and what changes for them, in a sentence a stranger understands with no context: 'I help cafe owners stop losing money between the till and the bank.'",
+      "common_fail": "A list of identities separated by bars or slashes, a job title, or a quote.",
+      "fix": "Write it as 'I help {who} {get what}' first, then cut words until it still says that."
+    },
+    {
+      "id": "bio_proof",
+      "label": "Proof in the bio",
+      "points": 8,
+      "auto": true,
+      "full_marks": "One specific, checkable reason to believe you: a number, a named client, a result, a credential the buyer cares about.",
+      "common_fail": "Adjectives about yourself ('passionate', 'obsessed with') and nothing anyone could verify.",
+      "fix": "Pick the single strongest real number from voice.md 'Proof I can use'. Never invent one."
+    },
+    {
+      "id": "bio_direction",
+      "label": "Bio ends with a direction",
+      "points": 6,
+      "auto": true,
+      "full_marks": "The last line tells a convinced visitor what to do next and points at the link or the keyword: 'Free cash-flow sheet below'.",
+      "common_fail": "The bio just stops, or ends on a motto.",
+      "fix": "One verb, one object, one pointer to the link or a DM keyword."
+    },
+    {
+      "id": "link",
+      "label": "Link",
+      "points": 8,
+      "auto": true,
+      "full_marks": "One link to the one thing the bio just promised. A second link is fine if it serves a different visitor (buyers vs press).",
+      "common_fail": "No link, or a link hub with a dozen buttons where the visitor has to choose.",
+      "fix": "Point it at the single page that matches the bio's last line. Move everything else off the front."
+    },
+    {
+      "id": "pinned",
+      "label": "Pinned posts",
+      "points": 10,
+      "auto": true,
+      "full_marks": "All pin slots used, each with a different job: one that proves you get results, one that explains what you offer, one that shows who you are.",
+      "common_fail": "Nothing pinned, so the top row is whatever went out last, or three pins that all do the same job.",
+      "fix": "Pick each pin for its job. View count is a poor guide. If one of the three jobs has no post yet, that post goes in this week's plan."
+    },
+    {
+      "id": "highlights",
+      "label": "Highlights",
+      "points": 8,
+      "auto": true,
+      "full_marks": "Three to six, named for what a buyer wants to check: Start here, Results, Pricing, How it works, FAQ. Matching covers.",
+      "common_fail": "Year names, 'Random', 'Me', 'Vibes', or fifteen circles in no order.",
+      "fix": "Rename to buyer questions, archive the rest, and put 'Start here' first."
+    },
+    {
+      "id": "grid_covers",
+      "label": "Grid covers",
+      "points": 8,
+      "auto": true,
+      "full_marks": "The top nine tiles each carry a few words of readable cover text, so a visitor can scan what you post in one glance.",
+      "common_fail": "Nine frames of a face mid-sentence. Nobody can tell what any of them is about.",
+      "fix": "Set a cover for every reel with two to six words on it, inside the 3:4 crop."
+    },
+    {
+      "id": "photo",
+      "label": "Profile photo",
+      "points": 6,
+      "auto": false,
+      "full_marks": "A face (or a simple logo for a product brand), cropped tight, readable at the size of a comment avatar, on a background that contrasts with it.",
+      "common_fail": "Full-body shots, group photos, dark photos, a logo with small text.",
+      "look_for": "Can you tell who it is at 40 pixels wide? Does it match the face in the reels?"
+    },
+    {
+      "id": "coherence",
+      "label": "Grid matches the promise",
+      "points": 8,
+      "auto": false,
+      "full_marks": "Most of the top twelve posts are clearly about what the bio says you do. A visitor who liked one reel can see more of that same thing.",
+      "common_fail": "The bio says bookkeeping and the grid is holidays and memes.",
+      "look_for": "Count the top twelve tiles that match the bio promise. Eight or more is full marks; four or fewer is a problem the bio cannot fix."
+    },
+    {
+      "id": "offer_clarity",
+      "label": "Offer is findable",
+      "points": 6,
+      "auto": false,
+      "full_marks": "A stranger can say what you sell and roughly who it is for within one scroll of the profile, without opening the link.",
+      "common_fail": "The offer only exists behind the link, or only in a story that expired.",
+      "look_for": "Is the offer named in the bio, a pin or a highlight? If someone asked 'what do they sell?', could a visitor answer?"
+    }
+  ]
+}
