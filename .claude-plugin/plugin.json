@@ -1,0 +1,13 @@
+{
+  "name": "instagram-agent-skills",
+  "description": "Thirteen Claude skills for running an Instagram account, backed by one offline toolkit: hook scoring, timed beat sheets with SRT export, niche trend research ranked by outlier multiple, caption and comment linting, a voice-matched polish pass, rendered carousel PNGs, story sequences, profile scoring, weekly plans with a calendar file, insights audits, reply triage, DM linting and repurposing. Drafts only; you post.",
+  "version": "1.0.0",
+  "author": {
+    "name": "richkuo",
+    "url": "https://github.com/richkuo"
+  },
+  "homepage": "https://github.com/richkuo/instagram-agent-skills",
+  "repository": "https://github.com/richkuo/instagram-agent-skills",
+  "license": "MIT",
+  "keywords": ["instagram", "reels", "carousel", "captions", "content", "social media", "creator", "marketing"]
+}
