@@ -1,0 +1,98 @@
+{
+  "version": "1.0",
+  "note": "Ten kinds of comment worth leaving on someone else's post. Pick the type that fits what the post says. Examples are illustrations with made-up details; a real comment uses the user's own facts or nothing.",
+  "types": [
+    {
+      "id": "field-report",
+      "name": "Field report",
+      "when": "You have done the thing the post describes.",
+      "shape": "What you did, what happened, one number or one surprise. Two sentences.",
+      "example": "Tried the two-price menu on our last 12 quotes. Nine picked the higher one, which I did not see coming.",
+      "avoid": "Turning it into your own case study. One result, then stop."
+    },
+    {
+      "id": "edge-case",
+      "name": "The edge case",
+      "when": "The advice is right most of the time and you know where it breaks.",
+      "shape": "Agree in four words, then the condition where it stops working.",
+      "example": "Holds for retail. Falls apart for anything with a 6-month sales cycle, where the first price is a negotiation opener.",
+      "avoid": "Opening with 'Well, actually'."
+    },
+    {
+      "id": "number",
+      "name": "The number",
+      "when": "The post makes a claim you can put a figure next to.",
+      "shape": "One figure, its source or context, and what it means for the claim.",
+      "example": "Our open rate went from 22% to 41% doing exactly this, over about 30 sends.",
+      "avoid": "A figure you cannot stand behind. If it is a guess, do not post it."
+    },
+    {
+      "id": "hard-question",
+      "name": "The hard question",
+      "when": "The post skipped the step everyone gets stuck on.",
+      "shape": "One specific question the creator can answer in a reply, which then helps every reader.",
+      "example": "How do you handle the client who says yes to the package and then asks for hourly anyway?",
+      "avoid": "Questions answered in the post, and questions that are really pitches."
+    },
+    {
+      "id": "best-line",
+      "name": "Pick the line",
+      "when": "One line in the post is the real point and deserves to be louder.",
+      "shape": "Quote the line, then add the one thing it made you think of.",
+      "example": "\"The calendar is the strategy\" is the bit. Mine was full of meetings I said yes to in March and regretted by May.",
+      "avoid": "Quoting and adding nothing. That is a like with extra steps."
+    },
+    {
+      "id": "mechanism",
+      "name": "Why it works",
+      "when": "The post says what works but not why.",
+      "shape": "The mechanism in one sentence, plain words.",
+      "example": "It works because the cheap option makes the middle one look sensible, and most buyers pick the sensible one.",
+      "avoid": "Jargon. If it needs a term of art, explain it in the same breath."
+    },
+    {
+      "id": "steelman",
+      "name": "Respectful disagreement",
+      "when": "You think the post is wrong and can say why without heat.",
+      "shape": "The part you agree with, the fork in the road, your reason. Never a dunk.",
+      "example": "Agree the hook is the biggest factor. I'd split on length though: our 70-second explainers outsave the 20-second ones three to one.",
+      "avoid": "Disagreeing with a strawman of the post. Read it twice first."
+    },
+    {
+      "id": "translation",
+      "name": "The translation",
+      "when": "The post is about one field and it applies to yours in a non-obvious way.",
+      "shape": "Name your field, then the exact version of the idea there.",
+      "example": "Same thing in physio: the patients who book the 6-pack of sessions upfront are the ones who finish the rehab.",
+      "avoid": "Making it about your offer. It is about their idea."
+    },
+    {
+      "id": "build",
+      "name": "The next step",
+      "when": "The post ends where a reader would naturally ask 'and then?'.",
+      "shape": "The step that comes after, in one or two sentences.",
+      "example": "The step after this: put the three prices in the first email, before the call. Halves the back and forth.",
+      "avoid": "Writing the creator's next post for them in the comments."
+    },
+    {
+      "id": "one-liner",
+      "name": "The one-liner",
+      "when": "The post needs nothing added and you want to be seen.",
+      "shape": "Under ten words. Funny or true, ideally both. No emoji crutch.",
+      "example": "Printing this and taping it to my accountant.",
+      "avoid": "Anything that would fit under any post on the topic."
+    }
+  ],
+  "never_open_with": [
+    "great post", "love this", "love it", "so true", "this!", "this is gold", "needed this",
+    "needed to hear this", "amazing", "facts", "100%", "couldn't agree more", "well said",
+    "spot on", "preach", "yes!", "so good", "great content", "great advice", "nice",
+    "awesome", "fire", "this is so important", "thanks for sharing", "thank you for sharing",
+    "absolutely", "agreed", "real", "valid"
+  ],
+  "pitch_patterns": [
+    "check out my", "check my page", "my page", "my profile", "my bio", "link in my bio",
+    "dm me", "send me a dm", "i help", "we help", "my course", "my program", "my coaching",
+    "book a call", "visit my", "follow me", "collab?", "promo", "discount code"
+  ]
+}
