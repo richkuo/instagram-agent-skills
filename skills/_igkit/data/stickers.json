@@ -1,0 +1,85 @@
+{
+  "note": "Story stickers and the job each one does. `ig stories stickers` prints this. Edit freely; the linter only uses the 'interactive' flag.",
+  "stickers": [
+    {
+      "id": "poll",
+      "interactive": true,
+      "job": "Lowest-effort response there is. One tap, two options.",
+      "best_for": "Warming up a quiet audience before a bigger ask; splitting people into 'me' and 'not me' so you know who to reply to.",
+      "avoid_when": "You need to learn something. Two options teach you almost nothing.",
+      "after": "Reply by hand to the people who picked the 'that is me' side. That reply is the start of the DM."
+    },
+    {
+      "id": "question",
+      "interactive": true,
+      "job": "Collects your audience's own words.",
+      "best_for": "Content research, objections before a launch, AMA days. Every answer is a hook or a caption line written by the buyer.",
+      "avoid_when": "Your audience is small and the box will sit empty on screen. Prime it with a poll the day before.",
+      "after": "Answer the best three on later frames, and send the strongest one to ig-reel as a reply-to-a-question reel."
+    },
+    {
+      "id": "quiz",
+      "interactive": true,
+      "job": "Lets people be wrong safely, which makes the right answer stick.",
+      "best_for": "Correcting a common belief in your niche. Put the reveal on the very next frame.",
+      "avoid_when": "The right answer is obvious. An easy quiz reads as filler.",
+      "after": "The reveal frame. Keep it to one line and one reason."
+    },
+    {
+      "id": "slider",
+      "interactive": true,
+      "job": "Measures how strongly people feel about one thing.",
+      "best_for": "Light check-ins and 'how much does this annoy you' moments.",
+      "avoid_when": "Anything you need to act on. The data is mostly mood.",
+      "after": "Usually nothing. Sometimes a laugh on the next frame."
+    },
+    {
+      "id": "countdown",
+      "interactive": true,
+      "job": "A reminder people can subscribe to.",
+      "best_for": "Launches, lives, enrolment closing, a drop. Subscribers get notified when it ends.",
+      "avoid_when": "There is no real deadline. Fake urgency spends trust you will need at the real launch.",
+      "after": "Post a frame the moment it ends with the link and the one next step."
+    },
+    {
+      "id": "link",
+      "interactive": true,
+      "job": "The only tappable link outside the bio.",
+      "best_for": "Sending warm followers somewhere specific: a booking page, a resource, a product.",
+      "avoid_when": "The frame does not say why to tap. A bare link sticker gets ignored.",
+      "after": "Check link taps in story insights next day; taps divided by frame reach is the number to watch."
+    },
+    {
+      "id": "add_yours",
+      "interactive": true,
+      "job": "Lets followers answer with their own story, which shows your prompt to their followers.",
+      "best_for": "A prompt anyone in your niche can answer in one photo: 'your desk right now', 'your first client invoice'.",
+      "avoid_when": "The prompt needs explaining. If it is not obvious in five words it will not spread.",
+      "after": "Reshare the best responses with a line of your own on each."
+    },
+    {
+      "id": "emoji_slider",
+      "interactive": true,
+      "job": "Same as slider, with a face on it.",
+      "best_for": "Pure fun frames between content frames.",
+      "avoid_when": "You already have an ask in this sequence.",
+      "after": "Nothing."
+    },
+    {
+      "id": "mention",
+      "interactive": false,
+      "job": "Credits or pulls in another account; they get notified.",
+      "best_for": "Thanking a client, a collaborator, a source. Mentions get reshared when they are generous.",
+      "avoid_when": "You are tagging big accounts hoping for a reshare.",
+      "after": "If they reshare, thank them in a DM."
+    },
+    {
+      "id": "none",
+      "interactive": false,
+      "job": "A content frame.",
+      "best_for": "The story itself: the process, the result, the mistake.",
+      "avoid_when": "Never. Most frames should be this.",
+      "after": ""
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "last_reviewed": "2026-12-17",
+  "review_every_days": 90,
+  "note": "Every platform number the kit enforces lives in this one file, with where it came from and how sure we are. Instagram moves these. When something here disagrees with what the app does today, the app is right: edit the value, bump last_reviewed, and every tool picks it up. `ig doctor` warns once this file is older than review_every_days.",
+  "facts": {
+    "caption": {
+      "max_chars": {"value": 2200, "confidence": "high", "source": "Instagram caption field limit"},
+      "visible_chars": {"value": 125, "confidence": "medium", "source": "Feed truncation before '... more'. Varies a little by device and by line breaks; 125 is the safe planning number."},
+      "visible_lines": {"value": 2, "confidence": "medium", "source": "The feed collapses after roughly two rendered lines even when under the character window."},
+      "hashtag_max": {"value": 5, "confidence": "medium", "source": "Instagram cut the per-post hashtag limit from 30 to 5 in December 2025. Recheck if posts with more tags start going through."},
+      "max_mentions": {"value": 20, "confidence": "medium", "source": "Mentions per caption"}
+    },
+    "profile": {
+      "name_max_chars": {"value": 30, "confidence": "high", "source": "Name field (the bold line, searchable). Only changeable twice in 14 days."},
+      "username_max_chars": {"value": 30, "confidence": "high", "source": "Handle limit"},
+      "bio_max_chars": {"value": 150, "confidence": "high", "source": "Bio field limit"},
+      "links_max": {"value": 5, "confidence": "high", "source": "Bio links"},
+      "pinned_max": {"value": 3, "confidence": "high", "source": "Pinned posts and reels on the grid"},
+      "grid_preview_ratio": {"value": "3:4", "confidence": "medium", "source": "Profile grid switched from square to 3:4 portrait tiles in early 2025"}
+    },
+    "carousel": {
+      "max_items": {"value": 20, "confidence": "high", "source": "Items per carousel"},
+      "sizes": {"value": {"4:5": [1080, 1350], "3:4": [1080, 1440], "1:1": [1080, 1080]}, "confidence": "high", "source": "Feed aspect ratios. 3:4 matches the grid tile exactly."},
+      "default_ratio": {"value": "4:5", "confidence": "high", "source": "Widest support across feed and grid"}
+    },
+    "reel": {
+      "frame": {"value": [1080, 1920], "confidence": "high", "source": "9:16 vertical"},
+      "max_seconds": {"value": 180, "confidence": "medium", "source": "Reels recorded or uploaded up to 3 minutes are eligible for Reels distribution"},
+      "safe_zone": {"value": {"top": 250, "bottom": 440, "left": 60, "right": 190}, "confidence": "medium", "source": "Pixels on a 1080x1920 frame covered by interface: username/audio rows top, caption and audio strip bottom, action rail right. Approximate; the UI shifts between versions."},
+      "working_range_seconds": {"value": [15, 45], "confidence": "opinion", "source": "Where most short educational and story reels hold attention. A planning default. Go longer when the idea needs the time."}
+    },
+    "story": {
+      "frame": {"value": [1080, 1920], "confidence": "high", "source": "9:16 vertical"},
+      "safe_zone": {"value": {"top": 250, "bottom": 340, "left": 60, "right": 60}, "confidence": "medium", "source": "Profile row above, reply bar below"},
+      "photo_seconds": {"value": 5, "confidence": "high", "source": "Default display time for a photo frame"},
+      "video_max_seconds": {"value": 60, "confidence": "high", "source": "Per frame before it is split"},
+      "daily_frames_sweet_spot": {"value": [3, 7], "confidence": "opinion", "source": "Tap-forwards climb past about seven frames"}
+    },
+    "distribution": {
+      "trial_reels": {"value": true, "confidence": "high", "source": "Professional accounts can post a Reel as a trial that is shown to non-followers first, then share it to followers if it performs."},
+      "sends_weight": {"value": "high", "confidence": "medium", "source": "Instagram leadership has repeatedly named sends (shares by DM) as one of the strongest ranking signals for reaching non-followers."},
+      "hashtags_reach": {"value": "minimal", "confidence": "medium", "source": "Instagram has said hashtags work as labels and do little for reach."},
+      "original_content": {"value": "favoured", "confidence": "medium", "source": "Reposted or watermarked content from other platforms is deprioritised against original posts."}
+    },
+    "messaging": {
+      "automation_allowed": {"value": "keyword replies and replies to people who messaged first, via Instagram's own tools or Meta-approved partners", "confidence": "high", "source": "Meta platform policy"},
+      "automation_forbidden": {"value": "bulk unsolicited DMs, automated follows/likes/comments, logging in on someone's behalf with their password", "confidence": "high", "source": "Instagram Terms of Use"}
+    }
+  }
+}
