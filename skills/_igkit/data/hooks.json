@@ -1,0 +1,553 @@
+{
+  "version": "1.0",
+  "note": "Hook formulas for ig-reel and ig-trends. Patterns are matched against a lowercased hook with filler stripped from the front ('so', 'okay', 'um', 'like'). Write patterns for how people speak out loud, with filler and loose grammar. Order is important: the first formula whose pattern matches wins. Edit freely; put your version in <workspace>/overrides/hooks.json.",
+  "families": [
+    "challenge",
+    "comparison",
+    "confession",
+    "contrarian",
+    "curiosity",
+    "identity",
+    "instruction",
+    "list",
+    "proof",
+    "question",
+    "reaction",
+    "story",
+    "transformation",
+    "warning"
+  ],
+  "formulas": [
+    {
+      "id": "receipt",
+      "name": "The Receipt",
+      "family": "confession",
+      "template": "It cost me {amount} to learn {lesson}.",
+      "example": "It cost me eleven grand to learn I was pricing by the hour.",
+      "on_screen": "$11K LESSON",
+      "best_for": "A mistake with a real price tag. Proof posts.",
+      "ruined_by": "A vague cost ('a lot of money'). The number is the hook.",
+      "patterns": [
+        "\\bcost (?:me|us)\\b",
+        "\\bi (?:lost|wasted|burned|blew|threw away) (?:\\$|\\d|[a-z]+ (?:grand|thousand|hundred|dollars|months|years))"
+      ]
+    },
+    {
+      "id": "retraction",
+      "name": "Public Retraction",
+      "family": "confession",
+      "template": "For {time} I told people {old advice}. I was wrong.",
+      "example": "For three years I told people to post daily. I was wrong.",
+      "on_screen": "I WAS WRONG",
+      "best_for": "Changing a position you were known for. Builds trust fast.",
+      "ruined_by": "Retracting something nobody knew you believed.",
+      "patterns": [
+        "\\bi was wrong\\b",
+        "\\bi (?:used to|always) (?:tell|told|say|said|teach|taught)\\b",
+        "\\bi take (?:it|that) back\\b"
+      ]
+    },
+    {
+      "id": "quit",
+      "name": "What I Stopped Doing",
+      "family": "confession",
+      "template": "I stopped {common practice}. {result}.",
+      "example": "I stopped answering emails before noon. Revenue went up.",
+      "on_screen": "I STOPPED DOING THIS",
+      "best_for": "Removing a habit your audience still has.",
+      "ruined_by": "Stopping something trivial, or no result after the stop.",
+      "patterns": [
+        "^(?:so )?i (?:stopped|quit|gave up|deleted|cancelled|canceled|dropped|banned)\\b"
+      ]
+    },
+    {
+      "id": "minority",
+      "name": "Minority Report",
+      "family": "contrarian",
+      "template": "Unpopular take: {position most of your niche rejects}.",
+      "example": "Unpopular take: your first product should cost twice what feels safe.",
+      "on_screen": "UNPOPULAR TAKE",
+      "best_for": "A position you can defend for 30 seconds with a reason.",
+      "ruined_by": "A take that is already popular. If nobody would argue, it is not one.",
+      "patterns": [
+        "\\b(?:unpopular|controversial) (?:opinion|take)\\b",
+        "\\bhot take\\b",
+        "\\bi(?:'ll| will) (?:probably )?get (?:hate|cancelled|canceled) for this\\b"
+      ]
+    },
+    {
+      "id": "overrated",
+      "name": "Overrated / Underrated",
+      "family": "contrarian",
+      "template": "{Thing everyone recommends} is overrated. {Thing nobody mentions} isn't.",
+      "example": "Morning routines are overrated. Evening shutdowns are not.",
+      "on_screen": "OVERRATED",
+      "best_for": "Swapping a default for a better one in one breath.",
+      "ruined_by": "Calling something overrated without naming the replacement.",
+      "patterns": [
+        "\\b(?:overrated|underrated|overhyped|over-hyped)\\b"
+      ]
+    },
+    {
+      "id": "before-you",
+      "name": "Before You Sign",
+      "family": "warning",
+      "template": "Before you {buy / sign / hire / launch}, check {one thing}.",
+      "example": "Before you sign a studio lease, ask who paid for the last renovation.",
+      "on_screen": "BEFORE YOU SIGN",
+      "best_for": "Moments of commitment where one check saves real money.",
+      "ruined_by": "A check so generic it applies to everything ('do your research').",
+      "patterns": [
+        "^before you\\b",
+        "\\bbefore you (?:buy|sign|hire|launch|quit|post|spend|book|pay)\\b"
+      ]
+    },
+    {
+      "id": "myth",
+      "name": "Myth on Trial",
+      "family": "contrarian",
+      "template": "You've been told {belief}. Here's what happens in practice.",
+      "example": "You've been told to niche down. Here's what happened when I didn't.",
+      "on_screen": "MYTH: NICHE DOWN",
+      "best_for": "Beliefs your audience holds because everyone repeats them.",
+      "ruined_by": "Debunking a strawman nobody holds.",
+      "patterns": [
+        "\\bmyth\\b",
+        "\\byou(?:'ve| have)? been told\\b",
+        "\\b(?:everyone|everybody|they) (?:says?|told you|will tell you)\\b",
+        "\\bpeople think\\b"
+      ]
+    },
+    {
+      "id": "real-reason",
+      "name": "The Real Reason",
+      "family": "curiosity",
+      "template": "The real reason {outcome} isn't {assumed cause}.",
+      "example": "The real reason your reels stall at 300 views isn't the algorithm.",
+      "on_screen": "IT'S NOT THE ALGORITHM",
+      "best_for": "Re-assigning blame for a familiar frustration.",
+      "ruined_by": "Naming the real reason in the hook. Keep it for second three.",
+      "patterns": [
+        "\\bthe (?:real|actual|true|only) reason\\b",
+        "\\bit(?:'s| is) not (?:the|your|about)\\b.*\\bit(?:'s| is)\\b"
+      ]
+    },
+    {
+      "id": "unwarned",
+      "name": "The Missing Manual",
+      "family": "curiosity",
+      "template": "The part of {experience} no one warns you about.",
+      "example": "The part of going freelance no one warns you about is the quiet.",
+      "on_screen": "NOBODY WARNED ME",
+      "best_for": "Lived experience the polished version skips.",
+      "ruined_by": "Following it with something everyone already warns you about.",
+      "patterns": [
+        "\\bno ?one (?:warns|warned|mentions|talks about|explains|prepares)\\b",
+        "\\bwhat they don't (?:tell|show|teach)\\b",
+        "\\bnobody (?:warns|warned|mentions|talks about|prepared)\\b"
+      ]
+    },
+    {
+      "id": "one-change",
+      "name": "One Change",
+      "family": "proof",
+      "template": "One {change} {moved metric} by {amount}.",
+      "example": "One line on my pricing page cut refund requests in half.",
+      "on_screen": "ONE LINE. HALF THE REFUNDS",
+      "best_for": "A small, copyable change with a measured effect.",
+      "ruined_by": "A change that is bigger than it sounds, or an effect with no number.",
+      "patterns": [
+        "^(?:this |one |a single |the one |that )(?:\\w+ ){0,6}(?:doubled|tripled|halved|cut|changed|fixed|saved|got|made|added|brought)\\b"
+      ]
+    },
+    {
+      "id": "cold-number",
+      "name": "Cold Open Number",
+      "family": "proof",
+      "template": "{Number}. That's {what it counts}.",
+      "example": "Forty-one. That's how many cold emails it took to land the first client.",
+      "on_screen": "41 EMAILS",
+      "best_for": "When the number alone is surprising.",
+      "ruined_by": "A number with no unit or a number nobody would find surprising.",
+      "patterns": [
+        "^(?:\\$?\\d[\\d,.]*\\s?(?:%|k|m|x)?|(?:one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|a) (?:hundred|thousand|million)|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:-\\w+)?)[.!,]?\\s"
+      ]
+    },
+    {
+      "id": "attempt",
+      "name": "Live Attempt",
+      "family": "challenge",
+      "template": "I'm going to {attempt} in {time limit}. Let's see.",
+      "example": "I'm going to make a sellable mug with zero pottery experience by Friday.",
+      "on_screen": "ZERO EXPERIENCE. FRIDAY.",
+      "best_for": "Experiments where failure is entertaining too.",
+      "ruined_by": "An attempt with no stakes or no deadline.",
+      "patterns": [
+        "\\bi(?:'m| am) (?:going to|gonna|about to) (?:try|attempt|test|see if)\\b",
+        "\\bwatch me\\b",
+        "\\bwith (?:zero|no) (?:\\w+ )?experience\\b",
+        "\\bby (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight)\\b",
+        "\\blet's see (?:if|how|what)\\b",
+        "\\bcan i\\b.*\\?"
+      ]
+    },
+    {
+      "id": "day-n",
+      "name": "Day N",
+      "family": "challenge",
+      "template": "Day {n} of {public project}.",
+      "example": "Day 14 of building a bakery from a home kitchen.",
+      "on_screen": "DAY 14",
+      "best_for": "Series. Each episode recruits viewers for the next.",
+      "ruined_by": "Starting a series without a reason to care at day one.",
+      "patterns": [
+        "^(?:it's |this is )?(?:day|week|month) (?:\\d+|\\w+) of\\b",
+        "\\bpart (?:\\d+|two|three)\\b"
+      ]
+    },
+    {
+      "id": "mid-scene",
+      "name": "Mid-Scene",
+      "family": "story",
+      "template": "Start inside the moment: {someone} {does or says the turning-point thing}.",
+      "example": "So the client opens the box, looks up, and asks if it's a joke.",
+      "on_screen": "THE BOX WAS EMPTY",
+      "best_for": "Stories. Skip the setup, land in the middle.",
+      "ruined_by": "Backing up to explain the setup in line two.",
+      "patterns": [
+        "^(?:so )?(?:she|he|they|my (?:\\w+ )?(?:client|boss|mom|dad|wife|husband|partner|friend|manager|landlord|customer)|the (?:client|customer|guy|lady|woman|man)) (?:looks?|looked|says?|said|turns?|turned|walks?|walked|tells?|told|asks?|asked|opens?|opened|hands?|handed|calls?|called|texts?|texted)\\b",
+        "^(?:so )?i(?:'m| am) (?:standing|sitting|halfway|in the middle)\\b"
+      ]
+    },
+    {
+      "id": "quote-open",
+      "name": "Quote Open",
+      "family": "story",
+      "template": "\"{Exact words someone said}.\" {Who said it and why it mattered}.",
+      "example": "\"You're too expensive for a beginner.\" A buyer said that to me in March.",
+      "on_screen": "\"TOO EXPENSIVE\"",
+      "best_for": "A line that stung or changed your mind.",
+      "ruined_by": "Paraphrasing. The exact words are the point.",
+      "patterns": [
+        "^[\\\"'“‘]",
+        "\\b(?:said|told|asked) (?:me|us)\\b.*[\\\"“]",
+        "\\bsomeone (?:once )?(?:said|told me)\\b"
+      ]
+    },
+    {
+      "id": "ranked",
+      "name": "Ranked",
+      "family": "list",
+      "template": "Ranking every {category} I've used, worst to best.",
+      "example": "Ranking every invoicing app I've paid for, worst to best.",
+      "on_screen": "WORST TO BEST",
+      "best_for": "Categories your audience has to choose from.",
+      "ruined_by": "Ranking things you have not used yourself.",
+      "patterns": [
+        "\\branking\\b",
+        "\\b(?:from )?worst to best\\b",
+        "\\btier list\\b",
+        "\\bi (?:tried|tested|used) (?:every|all|\\d+|two|three|four|five|six|seven|eight|nine|ten|twenty) \\w+"
+      ]
+    },
+    {
+      "id": "losing",
+      "name": "Silent Leak",
+      "family": "warning",
+      "template": "If you {common habit}, you're losing {cost}.",
+      "example": "If you reply to DMs with a link first, you're losing half those sales.",
+      "on_screen": "YOU'RE LOSING SALES",
+      "best_for": "Habits with a hidden cost the viewer already has.",
+      "ruined_by": "A cost you cannot justify in the next sentence.",
+      "patterns": [
+        "\\byou(?:'re| are) (?:losing|leaving|wasting|missing|burning|bleeding)\\b",
+        "\\byou(?:'re| are) (?:probably )?(?:doing|making) (?:this|it|a|the) (?:wrong|mistake)\\b"
+      ]
+    },
+    {
+      "id": "guess",
+      "name": "Guess It",
+      "family": "question",
+      "template": "Guess how much {thing} cost / made / took.",
+      "example": "Guess how much this one wedding cake costs to make.",
+      "on_screen": "GUESS THE COST",
+      "best_for": "Reveals that land at the end and pull replays.",
+      "ruined_by": "Revealing the answer before second five.",
+      "patterns": [
+        "^guess (?:how|what|which|who)\\b",
+        "\\bcan you guess\\b"
+      ]
+    },
+    {
+      "id": "versus",
+      "name": "Side by Side",
+      "family": "comparison",
+      "template": "{A} vs {B}. I {tested/used} both for {time}.",
+      "example": "Notion vs paper planner. I used both for a month each.",
+      "on_screen": "NOTION VS PAPER",
+      "best_for": "Choices your audience is stuck between.",
+      "ruined_by": "Declaring a winner with no test behind it.",
+      "patterns": [
+        "\\b(?:vs\\.?|versus)\\b",
+        "\\bi (?:tested|tried|compared) (?:both|them|the two)\\b"
+      ]
+    },
+    {
+      "id": "show-number",
+      "name": "Show the Screen",
+      "family": "proof",
+      "template": "This is my {dashboard / invoice / account} {when}. Here's what changed.",
+      "example": "This is my booking calendar in January. Look at March.",
+      "on_screen": "JAN VS MARCH",
+      "best_for": "Proof you can put on screen. Screen recording plus voice.",
+      "ruined_by": "Blurring the part that makes it believable.",
+      "patterns": [
+        "^this is (?:my|what|how much|our)\\b",
+        "\\bhere(?:'s| is) (?:my|our|the) (?:screen|dashboard|account|bank|invoice|result|calendar|inbox|analytics|numbers)\\b",
+        "\\blook at (?:this|my|these)\\b"
+      ]
+    },
+    {
+      "id": "teardown",
+      "name": "Teardown",
+      "family": "curiosity",
+      "template": "Why {specific famous thing} works, in {n} seconds.",
+      "example": "Why that one IKEA ad works, in 30 seconds.",
+      "on_screen": "WHY IT WORKS",
+      "best_for": "Analysing a thing your audience has already seen.",
+      "ruined_by": "Picking something nobody recognises.",
+      "patterns": [
+        "\\bwhy (?:this|that|their|his|her|the) (?:\\w+ ){0,3}(?:works|worked|went viral|blew up|sold out|sells)\\b",
+        "\\bbreaking (?:down|this down)\\b",
+        "\\bteardown\\b"
+      ]
+    },
+    {
+      "id": "permission",
+      "name": "Permission Slip",
+      "family": "contrarian",
+      "template": "You don't need {thing everyone says you need} to {goal}.",
+      "example": "You don't need a ring light to film reels people finish.",
+      "on_screen": "NO RING LIGHT NEEDED",
+      "best_for": "Removing a barrier your audience thinks they face.",
+      "ruined_by": "Removing a barrier that is real.",
+      "patterns": [
+        "\\byou don't (?:need|have to)\\b",
+        "\\byou do not (?:need|have to)\\b",
+        "\\bno one needs\\b"
+      ]
+    },
+    {
+      "id": "price-tag",
+      "name": "Price Tag",
+      "family": "proof",
+      "template": "What {thing} really cost me / made me in {period}.",
+      "example": "What my first craft fair really made, after the booth fee.",
+      "on_screen": "WHAT IT REALLY MADE",
+      "best_for": "Transparency about money or time. Very high saves.",
+      "ruined_by": "Hiding the total. If you won't say it, pick another formula.",
+      "patterns": [
+        "\\bwhat (?:it|(?:\\w+ ){0,4}\\w+) (?:actually|really) (?:costs?|made|makes|paid|pays)\\b",
+        "\\bhow much (?:i|we|it|you) (?:made|make|spent|earned|cost|charge|charged)\\b"
+      ]
+    },
+    {
+      "id": "exact-words",
+      "name": "Exact Words",
+      "family": "instruction",
+      "template": "Here's the exact {message / script / line} I use when {situation}.",
+      "example": "Here's the exact text I send when a client goes quiet for a week.",
+      "on_screen": "COPY THIS TEXT",
+      "best_for": "Templates the viewer can screenshot. Drives sends and saves.",
+      "ruined_by": "Templates that only work because of who you are.",
+      "patterns": [
+        "\\bthe exact (?:words?|script|message|email|template|text|line|question|dm)\\b",
+        "\\bword for word\\b",
+        "\\bcopy (?:and paste )?(?:this|my)\\b"
+      ]
+    },
+    {
+      "id": "reply",
+      "name": "Reply Reel",
+      "family": "reaction",
+      "template": "{Person} asked {question}. Here's the honest answer.",
+      "example": "Someone asked if they're too old to start a channel at 52. Honest answer.",
+      "on_screen": "\"TOO OLD AT 52?\"",
+      "best_for": "Comments with real demand. Built-in proof people want it.",
+      "ruined_by": "Answering a question nobody asked.",
+      "patterns": [
+        "\\breplying to\\b",
+        "\\bsomeone (?:asked|commented|said|dm'd|messaged)\\b",
+        "\\b(?:you|y'all|you guys) (?:asked|keep asking)\\b",
+        "\\bmost asked question\\b"
+      ]
+    },
+    {
+      "id": "restart",
+      "name": "From Zero",
+      "family": "instruction",
+      "template": "If I had to start {thing} from zero today, I'd do this.",
+      "example": "If I had to start a cleaning business from zero, I'd skip the website.",
+      "on_screen": "STARTING FROM ZERO",
+      "best_for": "Compressed experience. The first move is the hook.",
+      "ruined_by": "A plan so generic it fits anyone starting anything.",
+      "patterns": [
+        "\\bif i (?:had to )?(?:start|started|restart|restarted|began|rebuild)(?:ed)? (?:\\w+ ){0,4}(?:over|again|from (?:zero|scratch)|today)\\b",
+        "\\bfrom (?:zero|scratch)\\b"
+      ]
+    },
+    {
+      "id": "prediction",
+      "name": "Call It Now",
+      "family": "contrarian",
+      "template": "In {time}, {prediction}. Save this.",
+      "example": "In two years, nobody will hire a social media manager who can't edit.",
+      "on_screen": "SAVE THIS",
+      "best_for": "Takes with a deadline. Saves and returns.",
+      "ruined_by": "Predictions with no date, which nobody can check.",
+      "patterns": [
+        "\\bin (?:\\d+|one|two|three|five|ten) (?:years?|months?)\\b.*\\b(?:will|won't|gonna|going to)\\b",
+        "\\bmark my words\\b",
+        "\\bmy prediction\\b"
+      ]
+    },
+    {
+      "id": "shortcut",
+      "name": "Shortcut Reveal",
+      "family": "instruction",
+      "template": "How I {do the slow thing} in {short time}.",
+      "example": "How I batch a month of captions in ninety minutes.",
+      "on_screen": "A MONTH IN 90 MIN",
+      "best_for": "A process people assume takes longer.",
+      "ruined_by": "A shortcut that only works with tools or money the viewer lacks.",
+      "patterns": [
+        "\\bin (?:under |less than |just |about )?(?:\\d+|one|two|three|five|ten|fifteen|twenty|thirty|ninety) (?:minutes?|seconds?|hours?|days?)\\b",
+        "\\b(?:the )?(?:fastest|quickest|lazy|laziest) way to\\b"
+      ]
+    },
+    {
+      "id": "signs",
+      "name": "Signs You're",
+      "family": "list",
+      "template": "{N} signs you're {condition}.",
+      "example": "Three signs you're ready to raise your prices.",
+      "on_screen": "3 SIGNS",
+      "best_for": "Self-diagnosis. People watch to check themselves.",
+      "ruined_by": "More signs than you can say in 30 seconds.",
+      "patterns": [
+        "\\b(?:\\d+|two|three|four|five|six|seven) (?:signs|reasons|mistakes|things|ways|tools|rules|habits|lessons|questions|apps|books)\\b"
+      ]
+    },
+    {
+      "id": "why",
+      "name": "Honest Why",
+      "family": "question",
+      "template": "Why does {surprising thing} happen?",
+      "example": "Why do the cheapest wedding photographers have the longest waitlists?",
+      "on_screen": "WHY?",
+      "best_for": "A genuine puzzle you can answer by the end.",
+      "ruined_by": "A why with an obvious answer.",
+      "patterns": [
+        "^(?:so )?why (?:do|does|is|are|did|would|can't|don't|won't|isn't|aren't)\\b",
+        "^ever wonder(?:ed)? why\\b"
+      ]
+    },
+    {
+      "id": "callout",
+      "name": "Callout",
+      "family": "identity",
+      "template": "If you're a {specific person} who {specific situation}, {promise}.",
+      "example": "If you're a tattoo artist still taking deposits by Venmo, watch this.",
+      "on_screen": "TATTOO ARTISTS:",
+      "best_for": "Narrow audiences. The narrower, the stronger.",
+      "ruined_by": "A callout so broad it describes everyone ('if you're a creator').",
+      "patterns": [
+        "^if you(?:'re| are) (?:an? |still |one of )\\w+",
+        "^(?:calling all|attention) \\w+",
+        "^\\w+(?: \\w+)?, (?:this|listen)\\b"
+      ]
+    },
+    {
+      "id": "dont",
+      "name": "Hard No",
+      "family": "warning",
+      "template": "Don't {common action} until you {condition}.",
+      "example": "Don't hire a VA until you've written down the job twice.",
+      "on_screen": "DON'T HIRE YET",
+      "best_for": "A rule with a condition, so it is advice and not a scold.",
+      "ruined_by": "A bare prohibition with no condition or reason.",
+      "patterns": [
+        "^(?:please |just )?(?:don't|do not|never) \\w+",
+        "^stop (?!scrolling)\\w+ing\\b"
+      ]
+    },
+    {
+      "id": "then-now",
+      "name": "Then and Now",
+      "family": "transformation",
+      "template": "{Time} ago I {before state}. Today I {after state}.",
+      "example": "Two years ago I was editing reels at 2am. Today an editor sends them to me.",
+      "on_screen": "2 YEARS APART",
+      "best_for": "A visible change with both ends concrete.",
+      "ruined_by": "Skipping the ugly 'before'. The before is the hook.",
+      "patterns": [
+        "\\b(?:\\w+|\\d+) (?:years?|months?|weeks?|days?) ago\\b",
+        "\\bused to\\b.*\\b(?:now|today)\\b",
+        "\\bthen\\b.*\\bnow\\b"
+      ]
+    },
+    {
+      "id": "choice",
+      "name": "Pick One",
+      "family": "question",
+      "template": "Would you rather {option A} or {option B}?",
+      "example": "Would you rather have 500 buyers or 50,000 followers?",
+      "on_screen": "500 BUYERS OR 50K FANS?",
+      "best_for": "Trade-offs your audience argues about.",
+      "ruined_by": "An obvious answer. Both options need a pull.",
+      "patterns": [
+        "\\bwould you rather\\b",
+        "\\bwhich (?:one )?(?:would you|do you|is better)\\b",
+        "\\b\\w+ or \\w+\\?$"
+      ]
+    }
+  ],
+  "dealbreakers": [
+    {
+      "id": "greeting",
+      "pattern": "^(?:hey|hi|hello|hiya|what's up|whats up|sup|yo|good (?:morning|evening|afternoon))\\b",
+      "cap": 25,
+      "reason": "Opens on a greeting. Nobody opened Reels to be greeted, and the first second is gone."
+    },
+    {
+      "id": "preamble",
+      "pattern": "^(?:so,? )?(?:in (?:this|today's|my) (?:video|reel|post|episode)|today,? i(?:'m| am)? (?:want(?:ed)? to|going to|gonna|will)|so today|i want(?:ed)? to (?:talk|share|show) (?:with you )?about|let's talk about)\\b",
+      "cap": 30,
+      "reason": "Announces the video instead of starting it. Cut to the sentence you would say at second six."
+    },
+    {
+      "id": "begging",
+      "pattern": "^(?:stop scrolling|don't scroll|wait(?:,|!|\\.| until)|watch (?:this )?(?:till|until|to) the end|you need to (?:see|watch) this)\\b",
+      "cap": 45,
+      "reason": "Asks for attention instead of earning it. The ask itself proves the hook has not landed."
+    },
+    {
+      "id": "intro",
+      "pattern": "^(?:my name is|i'm [a-z]+ and (?:i|this)|welcome (?:back|to))\\b",
+      "cap": 30,
+      "reason": "Self-introduction. Strangers decide to care before they care who you are."
+    },
+    {
+      "id": "apology",
+      "pattern": "^(?:sorry|i know (?:i haven't|it's been)|quick (?:one|video)|just a quick)\\b",
+      "cap": 30,
+      "reason": "Apologises or shrinks the video before it starts."
+    },
+    {
+      "id": "did-you-know",
+      "pattern": "^(?:did you know|have you ever (?:wondered|thought)|fun fact)\\b",
+      "cap": 55,
+      "reason": "Quiz-show opener. Works only if the fact that follows is genuinely surprising."
+    }
+  ]
+}
